@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kathireshwaran | Portfolio</title>
+  
+
+    <style>
+
+        /* GENERAL STYLING */
+
+        :root {
+            --bg: #000000;
+            --card: #111111;
+            --cyan: #00d9ff;
+            --black: #ffffff;
+            --muted: #ffffff;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--black);
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #000000;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 12px #ffffff08;
+        }
+
+        .logo {
+            color: var(--cyan);
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cyan);
+        }
+
+        /* SECTION NAVIGATION */
+
+        section {
+            display: none;
+            min-height: 85vh;
+            padding: 85px 10%;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        section#home.active {
+            display: flex;
+        }
+
+        /* SECTION TITLES */
+
+        .section-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ffffff;
+        }
+
+        .section-title span {
+            color: var(--cyan);
+        }
+
+        /* HOME */
+
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            color: #ffffff;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin: 12px 0;
+            color: #ffffff;
+        }
+
+        .hero h1 span {
+            color: var(--cyan);
+        }
+
+        .hero p {
+            color: #ffffff;
+            margin: 20px 0;
+            font-size: 17px;
+        }
+
+        .profile-img {
+            width: 290px;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--cyan);
+            box-shadow: 0 8px 30px #00d9ff44;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 8px 8px 8px 0;
+            background: var(--cyan);
+            color: #000000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px #00d9ff44;
+        }
+
+        .btn-outline {
+            background: #000000;
+            color: var(--cyan);
+            border: 2px solid var(--cyan);
+        }
+
+        /* CARDS */
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            color: #ffffff;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: var(--cyan);
+            box-shadow: 0 8px 25px #00d9ff15;
+        }
+
+        .card h3 {
+            color: var(--cyan);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            text-align: center;
+            background: #000000;
+        }
+
+        .contact p {
+            margin: 15px;
+            color: #ffffff;
+        }
+
+        .contact a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111111;
+            text-align: center;
+            padding: 25px;
+            color: #ffffff;
+            border-top: 1px solid var(--border);
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .profile-img {
+                width: 220px;
+                height: 220px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+        }
+        /* Hide all inactive sections */
+section:not(.active) {
+    display: none;
+}
+
+/* Show selected sections */
+section.active {
+    display: block;
+}
+
+/* Keep Home layout flexible when active */
+section#home.active {
+    display: flex;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="logo">Kathireshwaran</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HOME -->
+
+    <section class="hero active" id="home">
+
+        <div class="hero-content">
+
+            <h2>Hello, I'm</h2>
+
+            <h1>Kathireshwaran</h1>
+
+            <h2>Electronics & Communication Engineering Student</h2>
+
+            <p>
+                An enthusiastic ECE student interested in programming,
+                technology, problem-solving, and innovative projects.
+                Passionate about exploring new technologies and developing
+                skills in software development and electronics.
+
+                Currently learning programming and web technologies while
+                working on improving my technical and problem-solving skills.
+                Eager to gain practical experience, explore new ideas,
+                and build innovative solutions.
+            </p>
+
+            <a href="#about" class="btn">Explore My Portfolio</a>
+
+        </div>
+
+        <div>
+            <img src="assets/profile.jpg"
+                 alt="Kathiresh Profile"
+                 class="profile-img">
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="card">
+
+            <p>
+                I am Kathireshwaran, a second-year B.E. Electronics and
+                Communication Engineering student at Sathyabama Institute
+                of Science and Technology.
+
+                I am passionate about programming, technology,
+                problem-solving, and exploring innovative ideas. I enjoy
+                learning new concepts and understanding how technology
+                can be used to develop practical solutions to real-world
+                problems.
+
+                My current learning interests include Java, Python,
+                C programming, HTML, CSS, and JavaScript. I am continuously
+                improving my programming and web development skills through
+                hands-on practice and projects.
+
+                I am also interested in exploring emerging technologies,
+                strengthening my technical knowledge, and combining my ECE
+                background with software development to build creative
+                and meaningful solutions.
+
+                My career goal is to build a successful career in software
+                development by continuously learning and mastering new
+                technologies. I aspire to work on challenging projects,
+                contribute to innovative solutions, and grow as a skilled
+                technology professional.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+
+        <h2 class="section-title">My Education</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+
+                <h3>B.E. Electronics and Communication Engineering</h3>
+
+                <p>Sathyabama Institute of Science and Technology</p>
+
+                <p>Duration: 2025 – Present</p>
+
+                <p>Current Year: II Year</p>
+
+                <p>Status: Currently Pursuing</p>
+
+                <p>
+                    Currently pursuing a Bachelor's degree in Electronics
+                    and Communication Engineering, developing a strong
+                    foundation in electronics, communication systems,
+                    and engineering principles.
+
+                    Exploring programming, software development, and
+                    emerging technologies alongside my core engineering
+                    subjects. Interested in applying technical knowledge
+                    through practical learning and innovative projects.
+
+                    I am continuously strengthening my technical foundation
+                    while exploring opportunities to connect electronics
+                    with modern software technologies. Gaining practical
+                    knowledge through coursework and hands-on learning
+                    to prepare for future opportunities in the technology
+                    industry.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2 class="section-title">My Technical Skills</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+                <h3>Programming</h3>
+                <p>Java</p>
+                <p>Python</p>
+                <p>C Programming</p>
+            </div>
+
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>HTML</p>
+                <p>CSS</p>
+                <p>JavaScript</p>
+            </div>
+
+            <div class="card">
+                <h3>Tools & Platforms</h3>
+                <p>GitHub</p>
+                <p>Visual Studio Code</p>
+            </div>
+
+            <div class="card">
+                <h3>Core Technologies</h3>
+                <p>Internet of Things (IoT)</p>
+                <p>Electronics</p>
+            </div>
+
+            <div class="card">
+                <h3>Database Management</h3>
+                <p>MongoDB</p>
+                <p>SQL</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CERTIFICATES -->
+
+    <section id="certificates">
+
+        <h2 class="section-title">My Certifications</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+
+                <h3>Python for Data Science</h3>
+
+                <p>NPTEL – 2026</p>
+
+                <p>Score: 54%</p>
+
+                <a href="assets/Python with Data Science-NPTEL.pdf"
+                   target="_blank"
+                   class="btn">
+                    View Certificate
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Introduction to Internet of Things</h3>
+
+                <p>NPTEL – 2026</p>
+
+                <p>Score: 65%</p>
+
+                <a href="assets/Introduction to Internet Of Things-NPTEL.pdf"
+                   target="_blank"
+                   class="btn">
+                    View Certificate
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <h2 class="section-title">Ideas Turned into Projects</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+
+                <h3>AI-Based Mine Safety Monitoring and Early Warning System</h3>
+
+                <p>
+                    An innovative system designed to monitor underground
+                    coal mines and detect potential ground instability
+                    and subsidence. It uses AI and sensor-based monitoring
+                    to analyze underground conditions in real time.
+                    The system provides early warnings and alerts to miners
+                    and authorities about potential safety risks.
+
+                    It aims to reduce mining accidents, improve emergency
+                    preparedness, and protect miners' lives. The primary
+                    goal is to make underground mining safer through
+                    continuous monitoring and timely alerts.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>FoodConnect – Surplus Food Redistribution Platform</h3>
+
+                <p>
+                    A platform designed to connect restaurants, hotels,
+                    and other food providers with NGOs to redistribute
+                    surplus food to people in need.
+
+                    It helps reduce food wastage by making excess food
+                    available for donation instead of disposal. The system
+                    enables food providers to share donation details and
+                    allows NGOs to coordinate food collection and
+                    distribution.
+
+                    It aims to promote social responsibility, reduce hunger,
+                    and create a more sustainable food-sharing network.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Smart Bike Accident Detection and Emergency Alert System</h3>
+
+                <p>
+                    An IoT-based safety system designed to detect motorcycle
+                    accidents and automatically notify emergency contacts.
+                    It uses sensors to identify potential accidents and a
+                    GPS module to capture the rider's location.
+
+                    When an accident is detected, the system sends an alert
+                    along with the location details to predefined emergency
+                    contacts. It aims to reduce emergency response time
+                    and ensure timely assistance for accident victims.
+
+                    The primary goal is to improve motorcycle rider safety
+                    through real-time accident detection and automated
+                    emergency notifications.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <p>
+            Email:
+            <a href="mailto:kathiresh1907@gmail.com">
+                kathiresh1907@gmail.com
+            </a>
+        </p>
+
+        <p>
+            GitHub:
+            <a href="https://github.com/kathiresh1907"
+               target="_blank">
+                Visit My GitHub
+            </a>
+        </p>
+
+        <p>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/kathireshwaran-l-6b46a7389"
+               target="_blank">
+                Visit My LinkedIn
+            </a>
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 Kathiresh Waran | Personal Portfolio</p>
+
+        <p>Designed with HTML, CSS and JavaScript</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+// Welcome message
+console.log("Welcome to Kathireshwaran's Portfolio!");
+
+// Select all internal links
+const links = document.querySelectorAll('a[href^="#"]');
+
+// Select all portfolio sections
+const sections = document.querySelectorAll("section");
+
+// Function to display the selected section
+function showSection(sectionId) {
+
+    // Hide all sections
+    sections.forEach(section => {
+        section.classList.remove("active");
+    });
+
+    // Find the selected section
+    const selectedSection = document.getElementById(sectionId);
+
+    // Display only the selected section
+    if (selectedSection) {
+        selectedSection.classList.add("active");
+    }
+}
+
+// Handle navigation and button clicks
+links.forEach(link => {
+
+    link.addEventListener("click", function(event) {
+
+        // Prevent default scrolling
+        event.preventDefault();
+
+        // Get the section ID
+        const sectionId = this.getAttribute("href").substring(1);
+
+        // Display the selected section
+        showSection(sectionId);
+
+        console.log("Navigating to " + sectionId);
+
+    });
+
+});
+
+// Display Home when the website opens
+showSection("home");
+
+    </script>
+
+</body>
+
+</html>
